@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useRef, useEffect } from "react";
 import "./App.css";
-import { useNavigate } from "react-router-dom";
+import { BrowserRouter, Link, Router } from "react-router";
 
 function App() {
   const [templateDataUrl, setTemplateDataUrl] = useState(null);
@@ -33,7 +33,8 @@ function App() {
     // load JSZip from CDN for zipping
     if (!window.JSZip) {
       const s = document.createElement("script");
-      s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+      s.src =
+        "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
       s.async = true;
       document.body.appendChild(s);
     }
@@ -42,7 +43,16 @@ function App() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/immutability
     renderPreview();
-  }, [templateDataUrl, names, currentIndex, fontFamily, fontSize, color, align, pos]);
+  }, [
+    templateDataUrl,
+    names,
+    currentIndex,
+    fontFamily,
+    fontSize,
+    color,
+    align,
+    pos,
+  ]);
 
   function renderPreview() {
     const canvas = canvasRef.current;
@@ -88,11 +98,16 @@ function App() {
   }
 
   function parseCSV(text) {
-    const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    const parsed = lines.map((line) => {
-      const cols = line.split(",").map((c) => c.trim());
-      return cols[0];
-    }).filter(Boolean);
+    const lines = text
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const parsed = lines
+      .map((line) => {
+        const cols = line.split(",").map((c) => c.trim());
+        return cols[0];
+      })
+      .filter(Boolean);
     return parsed;
   }
 
@@ -175,77 +190,145 @@ function App() {
   function handlePosChange(axis, value) {
     setPos((p) => ({ ...p, [axis]: Number(value) }));
   }
-  const navigate = useNavigate();
-  function hansadko(){
-    navigate("https://github.com/Precise-Golas")
-  }
+
   return (
-    <div className="app-root">
-      <header className="app-header">
-        <h1 className="title">Certificate Generator</h1>
-        <p className="subtitle">Upload a PNG/JPG template and a CSV of names.</p>
-      </header>
+    <BrowserRouter>
+      <div className="app-root">
+        <header className="app-header">
+          <h1 className="title">Certificate Generator</h1>
+          <p className="subtitle">
+            Upload a PNG/JPG template and a CSV of names.
+          </p>
+        </header>
 
-      <div className="container">
-        <div className="controls">
-          <label className="control-label">Template (PNG/JPG)</label>
-          <input ref={templateInputRef} type="file" accept="image/*" onChange={handleTemplateUpload} />
+        <div className="container">
+          <div className="controls">
+            <label className="control-label">Template (PNG/JPG)</label>
+            <input
+              ref={templateInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleTemplateUpload}
+            />
 
-          <label className="control-label">Names CSV (one name per line or first column)</label>
-          <input ref={csvInputRef} type="file" accept=".csv,text/csv" onChange={handleCSVUpload} />
+            <label className="control-label">
+              Names CSV (one name per line or first column)
+            </label>
+            <input
+              ref={csvInputRef}
+              type="file"
+              accept=".csv,text/csv"
+              onChange={handleCSVUpload}
+            />
 
-          <label className="control-label">Font Family</label>
-          <select value={fontFamily} onChange={(e) => setFontFamily(e.target.value)}>
-            <option>Georgia</option>
-            <option>Playfair Display</option>
-            <option>Roboto</option>
-            <option>Arial</option>
-            <option>Times New Roman</option>
-          </select>
+            <label className="control-label">Font Family</label>
+            <select
+              value={fontFamily}
+              onChange={(e) => setFontFamily(e.target.value)}
+            >
+              <option>Georgia</option>
+              <option>Playfair Display</option>
+              <option>Roboto</option>
+              <option>Arial</option>
+              <option>Times New Roman</option>
+            </select>
 
-          <label className="control-label">Font Size (px)</label>
-          <input type="number" value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))} />
+            <label className="control-label">Font Size (px)</label>
+            <input
+              type="number"
+              value={fontSize}
+              onChange={(e) => setFontSize(Number(e.target.value))}
+            />
 
-          <label className="control-label">Color</label>
-          <input type="color" value={color} onChange={(e) => setColor(e.target.value)} />
+            <label className="control-label">Color</label>
+            <input
+              type="color"
+              value={color}
+              onChange={(e) => setColor(e.target.value)}
+            />
 
-          <label className="control-label">Alignment</label>
-          <select value={align} onChange={(e) => setAlign(e.target.value)}>
-            <option value="left">Left</option>
-            <option value="center">Center</option>
-            <option value="right">Right</option>
-          </select>
+            <label className="control-label">Alignment</label>
+            <select value={align} onChange={(e) => setAlign(e.target.value)}>
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
 
-          <label className="control-label">X Position (relative)</label>
-          <input type="range" min="0" max="1" step="0.01" value={pos.x} onChange={(e) => handlePosChange('x', e.target.value)} />
+            <label className="control-label">X Position (relative)</label>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value={pos.x}
+              onChange={(e) => handlePosChange("x", e.target.value)}
+            />
 
-          <label className="control-label">Y Position (relative)</label>
-          <input type="range" min="0" max="1" step="0.01" value={pos.y} onChange={(e) => handlePosChange('y', e.target.value)} />
+            <label className="control-label">Y Position (relative)</label>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value={pos.y}
+              onChange={(e) => handlePosChange("y", e.target.value)}
+            />
 
-          <div className="control-actions">
-            <button onClick={() => { setCurrentIndex((i) => Math.max(0, i - 1)); }} disabled={currentIndex === 0}>Prev</button>
-            <button onClick={() => { setCurrentIndex((i) => Math.min(names.length - 1, i + 1)); }} disabled={currentIndex >= names.length - 1}>Next</button>
+            <div className="control-actions">
+              <button
+                onClick={() => {
+                  setCurrentIndex((i) => Math.max(0, i - 1));
+                }}
+                disabled={currentIndex === 0}
+              >
+                Prev
+              </button>
+              <button
+                onClick={() => {
+                  setCurrentIndex((i) => Math.min(names.length - 1, i + 1));
+                }}
+                disabled={currentIndex >= names.length - 1}
+              >
+                Next
+              </button>
+            </div>
+
+            <div className="control-actions">
+              <button
+                onClick={downloadCurrent}
+                disabled={!templateDataUrl || names.length === 0}
+              >
+                Download Current
+              </button>
+              <button
+                onClick={downloadAllZip}
+                disabled={
+                  !templateDataUrl || names.length === 0 || isGenerating
+                }
+              >
+                {isGenerating ? "Generating..." : "Download All (.zip)"}
+              </button>
+            </div>
           </div>
 
-          <div className="control-actions">
-            <button onClick={downloadCurrent} disabled={!templateDataUrl || names.length === 0}>Download Current</button>
-            <button onClick={downloadAllZip} disabled={!templateDataUrl || names.length === 0 || isGenerating}>{isGenerating ? 'Generating...' : 'Download All (.zip)'}</button>
+          <div className="preview">
+            <div className="preview-inner">
+              {templateDataUrl ? (
+                <canvas ref={canvasRef} className="preview-canvas" />
+              ) : (
+                <div className="preview-empty">Template not uploaded</div>
+              )}
+              <div className="preview-info">
+                Names: {names.length} • Current: {currentIndex + 1}/
+                {Math.max(1, names.length)}
+              </div>
+            </div>
           </div>
         </div>
-
-        <div className="preview">
-          <div className="preview-inner">
-            {templateDataUrl ? (
-              <canvas ref={canvasRef} className="preview-canvas" />
-            ) : (
-              <div className="preview-empty">Template not uploaded</div>
-            )}
-            <div className="preview-info">Names: {names.length} • Current: {currentIndex + 1}/{Math.max(1, names.length)}</div>
-          </div>
-        </div>
+        <p className="footer">Made by Sarthak Tulsidas Patil</p>
+        <a href="https://github.com/Precise-Goals">My Profile</a>
       </div>
-      <p className="footer" onClick={() => {hansadko()}}>Made by Sarthak Tulsidas Patil</p>
-    </div>
+    </BrowserRouter>
   );
 }
 
