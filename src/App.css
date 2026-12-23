@@ -34,3 +34,17 @@ main { display: grid; gap: 16px; padding: 0 12px 12px; grid-template-columns: mi
   .canvas-area { min-height: 48vw; }
   .area-export { padding: 12px 14px 12px 28px; border-radius: 40px; }
 }
+
+/* Desktop: the page is locked to the window and only the ledger and fonts scroll */
+@media (min-width: 1280px) and (min-height: 700px) {
+  body { height: 100dvh; overflow: hidden; }
+  main {
+    height: calc(100dvh - 64px); gap: 18px 36px;
+    grid-template: "names table lettering" minmax(0, 1fr) "names export lettering" auto / 290px minmax(0, 1fr) 330px;
+  }
+  .table { grid-area: table; }
+  .canvas-area { min-height: 0; padding-top: 8px; }
+  .area-names { grid-area: names; }
+  .area-lettering { grid-area: lettering; height: auto; animation-delay: 100ms; }
+  .area-export { grid-area: export; position: relative; bottom: auto; animation-delay: 150ms; }
+}
