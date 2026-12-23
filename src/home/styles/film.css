@@ -1,0 +1,19 @@
+/* The film: scrolling plays it while the frame stays put */
+.film { height: 480vh; }
+.film-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.film-stage, .film-stage canvas { position: absolute; inset: 0; }
+.film-stage img { position: absolute; right: 6vw; top: 24%; width: 46vw; }
+.caption { position: absolute; left: var(--gutter); top: 50%; width: min(540px, 40vw); translate: 0 -50%; }
+.caption + .caption { visibility: hidden; }
+.caption h1 { font-size: clamp(2.75rem, 5.6vw, 6rem); width: 56vw; }
+.caption h1 i { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; font-style: normal; }
+.caption h1 span { display: block; }
+.caption h2 { font-size: clamp(2.5rem, 4.6vw, 4.75rem); }
+.caption p { max-width: 38ch; margin: 24px 0 32px; font-size: 1.125rem; color: #dcd8e3; }
+
+@media (max-width: 767.98px) {
+  .caption { top: auto; bottom: 7svh; right: var(--gutter); width: auto; translate: none; }
+  .caption h1 { width: auto; }
+  .caption p { margin: 14px 0 20px; font-size: 1rem; }
+  .film-stage img { inset: 16% 5vw auto; width: 90vw; }
+}
