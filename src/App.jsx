@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useRef, useEffect } from "react";
 import "./App.css";
-import { BrowserRouter } from "react-router";
+import JSZip from "jszip";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 
@@ -76,16 +76,6 @@ function App() {
 
   const canvasRef = useRef(null);
 
-  useEffect(() => {
-    // load JSZip from CDN
-    if (!window.JSZip) {
-      const s = document.createElement("script");
-      s.src =
-        "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
-      s.async = true;
-      document.body.appendChild(s);
-    }
-  }, []);
 
 
 
@@ -237,9 +227,9 @@ function App() {
   }
 
   async function downloadAllZip() {
-    if (!window.JSZip || !templateDataUrl || !names.length) return;
+    if (!templateDataUrl || !names.length) return;
     setIsGenerating(true);
-    const zip = new window.JSZip();
+    const zip = new JSZip();
     const folder = zip.folder("certificates");
 
     const img = new Image();
@@ -442,7 +432,7 @@ function App() {
   ];
 
   return (
-    <BrowserRouter>
+    <>
       <div className="app-shell">
         <header className="top-bar">
           <div className="logo">Cert<span className="logo-light">Gen</span></div>
@@ -515,7 +505,7 @@ function App() {
         </div>
         <Footer />
       </div>
-    </BrowserRouter>
+    </>
   );
 }
 
