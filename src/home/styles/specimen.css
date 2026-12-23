@@ -1,0 +1,14 @@
+.specimen { height: 420vh; }
+.specimen-pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: 112px var(--gutter) 48px;
+  display: grid; grid-template: auto 1fr auto / minmax(0, 1fr);
+  background: radial-gradient(60vmax 40vmax at 78% 60%, rgb(64 20 128 / 0.55), transparent 70%);
+}
+.specimen h2 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); }
+.specimen-word { align-self: center; justify-self: center; line-height: 1.25; white-space: nowrap; animation: ink 300ms var(--ease); }
+.specimen-note { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+@keyframes ink { from { opacity: 0; transform: translateY(24px); } }
+
+@media (max-width: 767.98px) {
+  .specimen-note { flex-wrap: wrap; gap: 4px 20px; }
+}
