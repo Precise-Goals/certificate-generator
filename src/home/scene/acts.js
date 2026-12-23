@@ -4,7 +4,7 @@ const { lerp, smoothstep } = MathUtils;
 
 // Where sheet i sits in each act: [x, y, z, rotateX, rotateY, rotateZ, scale]
 export const ACTS = [
-  (i) => [1.35, 0, -i * 0.02, -0.12, -0.42, 0.06, i ? 0.98 : 1],
+  (i) => [1.35, 0, -i * 0.02, -0.12, -0.42, 0.06, i ? 0.9 : 1],
   (i) => [1.2, 0, -i * 0.02, 0, -0.08, 0, i ? 1.1 : 1.14],
   (i) => [1.45 + (i % 2 ? 0.78 : -0.78), 2.7 - i * 0.7, i % 2 ? -0.25 : 0.15, 0, i % 2 ? -0.22 : 0.16, i % 2 ? -0.05 : 0.04, 0.56], // two columns, so every name shows
   (i) => [1.35 + ((i % 3) - 1) * 1.36, (1 - Math.floor(i / 3)) * 0.98, -0.4, 0, -0.16, 0, 0.42],
