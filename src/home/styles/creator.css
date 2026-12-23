@@ -1,6 +1,6 @@
 .creator { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; padding: 20vh var(--gutter) 64px; }
 .creator::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60vmax 50vmax at 74% 40%, rgb(76 29 149 / 0.6), transparent 70%); }
-.signature-art { position: absolute; right: -12vw; top: 50%; width: 78vmin; translate: 0 -58%; z-index: -1; }
+.signature-art { position: absolute; right: -12vw; top: 50%; width: 78vmin; translate: 0 -72%; z-index: -1; overflow: visible; }
 .signature-art path { fill: none; stroke: #fff; stroke-opacity: 0.55; stroke-width: 1; stroke-dasharray: 1; }
 .creator h2 { margin: 12px 0 40px; font-size: clamp(3rem, 9vw, 9.5rem); }
 .creator ul { display: flex; flex-wrap: wrap; gap: 12px 48px; }
