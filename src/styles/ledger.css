@@ -10,6 +10,7 @@
 textarea {
   flex: 1; min-width: 0; padding: 0 0 0 12px; resize: none; line-height: 36px; border: 0; border-left: 1px solid rgb(168 130 255 / 0.5); border-radius: 0;
   background: repeating-linear-gradient(transparent 0 35px, rgb(255 255 255 / 0.17) 35px 36px); scrollbar-width: thin;
+  mask: linear-gradient(90deg, #000 calc(100% - 32px), transparent); /* hints that long names continue */
 }
 textarea:focus-visible { outline: none; border-left: 2px solid #fff; padding-left: 11px; }
 textarea::placeholder { color: #a7a1b3; }
