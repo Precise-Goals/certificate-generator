@@ -6,7 +6,7 @@ Cerit puts a list of names onto certificate images, in the browser. Nothing is u
 
 - **Split-pane studio.** Templates and names on the left, preview in the middle, lettering on the right, export below the preview. No tabs and no hero to scroll past.
 - **Monochrome, with dark purple only in the blurred light behind the glass.** The primary button is solid white.
-- **Real glass.** An SVG displacement filter bends an engraved guilloche pattern behind each panel, with grain and a brighter rim. Browsers other than Chromium get plain blur; reduced transparency gets solid panels.
+- **Real glass.** An SVG displacement filter bends an engraved guilloche pattern behind each panel, with grain and a brighter rim. Browsers other than Chromium get plain blur; reduced transparency gets nearly solid panels with a clear rim.
 - **Each template owns its lettering**, stored relative to its width so it copies cleanly to another template.
 - **Three exports:** one name on every template, every name on one template, or everything.
 
