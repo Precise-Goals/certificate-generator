@@ -201,3 +201,16 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
   .area-setup, .area-lettering { min-height: 0; overflow: hidden; }
   .scroll { height: 100%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.4) transparent; }
 }
+
+/* Preferences */
+@media (prefers-reduced-motion: no-preference) {
+  .primary, .secondary { transition: transform 100ms var(--ease); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  /* Text sits on a nearly solid panel; only the rim stays clear */
+  .glass::before { background: rgb(12 9 19 / 0.9); }
+}
+@media (forced-colors: active) {
+  .glass { border: 1px solid; }
+  .modes input:checked + span, .formats input:checked + span, [aria-pressed="true"] { outline: 2px solid Highlight; }
+}
