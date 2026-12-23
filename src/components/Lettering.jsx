@@ -4,6 +4,7 @@ import { LuAlignCenter, LuAlignLeft, LuAlignRight, LuChevronRight, LuItalic } fr
 import { closestVariant, fontByFamily } from "../lib/fonts";
 import Choice from "./Choice";
 import FontDrawer, { FontName } from "./FontDrawer";
+import InkPicker from "./InkPicker";
 import NumberField from "./NumberField";
 import Scale from "./Scale";
 
@@ -82,13 +83,7 @@ export default function Lettering({ template, canCopy, onChange, onPreview, onCo
             onChange={(y) => onChange({ y: y / height })} />
         </span>
       </div>
-      <label className="row ink">
-        Ink
-        <span>
-          {style.color}
-          <input type="color" value={style.color} onChange={(e) => onChange({ color: e.target.value })} />
-        </span>
-      </label>
+      <InkPicker key={template.id} color={style.color} image={template.image} onChange={(color) => onChange({ color })} />
       {canCopy && <button type="button" className="text-button" onClick={onCopyToAll}>Use on every template</button>}
     </section>
   );
