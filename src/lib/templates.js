@@ -25,6 +25,7 @@ export async function createTemplate(name, src, style) {
     width: image.naturalWidth,
     height: image.naturalHeight,
     style: { ...defaultStyle, ...style },
+    originalSize: style?.size ?? defaultStyle.size,
   };
 }
 

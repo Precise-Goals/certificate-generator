@@ -69,7 +69,7 @@ export default function Lettering({ template, canCopy, onChange, onPreview, onCo
       </div>
 
       <Scale key={`size-${template.id}`} id="size" label="Size" unit="px" factor={width} value={style.size}
-        min={0.01} max={0.2} step={0.001} ticks={38} home={0.05} onChange={(size) => onChange({ size })} />
+        min={0.01} max={0.2} step={0.001} ticks={38} home={template.originalSize} onChange={(size) => onChange({ size })} />
       <Scale key={`spacing-${template.id}`} id="spacing" label="Letter spacing" unit="%" factor={100} value={style.spacing}
         min={-0.1} max={0.6} step={0.01} ticks={35} home={0} onChange={(spacing) => onChange({ spacing })} />
 
