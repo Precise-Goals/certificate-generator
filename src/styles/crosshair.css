@@ -1,0 +1,6 @@
+.crosshair { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: difference; }
+.crosshair i { position: absolute; background: rgb(255 255 255 / 0.5); }
+.crosshair i:first-child { left: calc(var(--x) * 100%); inset-block: -14px; width: 1px; }
+.crosshair i:nth-child(2) { top: calc(var(--y) * 100%); inset-inline: -14px; height: 1px; }
+.crosshair .centered { background: #fff; box-shadow: 0 0 0 0.5px #fff; }
+.crosshair span { position: absolute; left: calc(var(--x) * 100% + 10px); top: calc(var(--y) * 100% + 34px); font-size: 0.75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }

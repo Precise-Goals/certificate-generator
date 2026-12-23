@@ -10,6 +10,7 @@ const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], Arrow
 export default function Stage({ template, names, index, onIndex, onMove }) {
   const canvasRef = useRef(null);
   const drag = useRef(null);
+  const [dragging, setDragging] = useState(false);
   const [failedFont, setFailedFont] = useState(null);
   const text = names[index] ?? "Recipient Name";
   const { x, y, family } = template?.style ?? {};
@@ -47,6 +48,7 @@ export default function Stage({ template, names, index, onIndex, onMove }) {
   const startDrag = (e) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { pointerX: e.clientX, pointerY: e.clientY, x, y };
+    setDragging(true);
   };
   const moveDrag = (e) => {
     if (!drag.current) return;
@@ -58,6 +60,7 @@ export default function Stage({ template, names, index, onIndex, onMove }) {
   };
   const endDrag = () => {
     drag.current = null;
+    setDragging(false);
   };
   const nudge = (e) => {
     const direction = ARROWS[e.key];
@@ -82,6 +85,13 @@ export default function Stage({ template, names, index, onIndex, onMove }) {
             onPointerCancel={endDrag}
             onKeyDown={nudge}
           />
+          {dragging && (
+            <div className="crosshair" aria-hidden="true" style={{ "--x": x, "--y": y }}>
+              <i className={x === 0.5 ? "centered" : undefined} />
+              <i className={y === 0.5 ? "centered" : undefined} />
+              <span>{Math.round(x * template.width)} x {Math.round(y * template.height)}</span>
+            </div>
+          )}
         </div>
       </div>
       {failedFont === family && (
