@@ -167,3 +167,37 @@ canvas { display: block; width: 100%; height: 100%; border-radius: 4px; cursor: 
 @supports not (backdrop-filter: blur(1px)) {
   .glass::before { background: #15121c; }
 }
+
+/* Layout: phone first */
+.skip { position: absolute; left: 16px; top: -60px; z-index: 2; padding: 12px 16px; color: #0b0910; background: #fff; border-radius: 0 0 10px 10px; }
+.skip:focus { top: 0; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; padding: 16px 20px 12px; }
+h1 { font: 400 3.25rem/1.1 "Monoton", "Schibsted Grotesk", sans-serif; }
+main { display: grid; gap: 16px; padding: 0 12px; grid-template-columns: minmax(0, 1fr); }
+.area-stage, .area-export, .scroll { padding: 20px; }
+.canvas-area { min-height: 62vw; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding: 8px 20px; font-size: 0.875rem; color: var(--ink-soft); }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+
+@media (max-width: 767.98px) {
+  .modes { flex-direction: column; }
+  .stage-bar .note { order: 3; width: 100%; }
+  .export-actions .primary { width: 100%; }
+}
+@media (min-width: 768px) {
+  main { grid-template: "stage stage" "setup lettering" "export export" / 1fr 1fr; }
+  .canvas-area { min-height: 48vw; }
+  .area-stage { grid-area: stage; }
+  .area-setup { grid-area: setup; }
+  .area-lettering { grid-area: lettering; }
+  .area-export { grid-area: export; }
+}
+@media (min-width: 1280px) {
+  main {
+    grid-template: "setup stage lettering" minmax(360px, 1fr) "setup export lettering" auto / 320px minmax(0, 1fr) 340px;
+    height: calc(100dvh - 88px); min-height: 680px; padding: 0 20px;
+  }
+  .canvas-area { min-height: 0; }
+  .area-setup, .area-lettering { min-height: 0; overflow: hidden; }
+  .scroll { height: 100%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.4) transparent; }
+}
