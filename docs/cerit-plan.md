@@ -53,3 +53,13 @@ Cerit puts a list of names onto certificate images, in the browser. Nothing is u
 23. feat: honour reduced motion and transparency
 24. chore: rename the project to Cerit
 25. docs: rewrite the README for Cerit
+
+## Round two: home page and new controls
+
+A design critic reviewed each version. Its main findings shaped this round.
+
+- **One container level.** Panels are glass; inside them only hairlines and space separate things. The first version nested boxes three deep.
+- **Controls look like the job.** Names sit on a ruled ledger, sliders are engraved scales, the font is its own headline, and export is a sentence. Underneath they are still a textarea, range inputs and select menus, so keyboards and pasting work.
+- **Scroll is locked in the studio** on desktop, and the home page pins its 3D film and typeface section while they play.
+- **The home page film** prints its certificates with the same renderer the studio exports with.
+- **Libraries:** three (3D film), gsap (scroll scenes and reveals), lenis (smooth scroll), radix-ui (menus and toggles).
