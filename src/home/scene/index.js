@@ -46,8 +46,8 @@ export function createScene(host) {
     camera.aspect = width / height;
     const narrow = camera.aspect < 1;
     camera.position.z = narrow ? 11.5 : 8.4;
-    stage.position.set(narrow ? -1.05 : 0, narrow ? 1.35 : 0, 0);
-    stage.scale.setScalar(narrow ? 0.82 : 1);
+    stage.position.set(narrow ? -0.98 : 0, narrow ? 1.35 : 0, 0);
+    stage.scale.setScalar(narrow ? 0.73 : 1);
     camera.updateProjectionMatrix();
   });
   resize.observe(host);
