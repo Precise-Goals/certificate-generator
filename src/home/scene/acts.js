@@ -10,7 +10,7 @@ export const ACTS = [
   (i) => [1.35 + ((i % 3) - 1) * 1.36, (1 - Math.floor(i / 3)) * 0.98, -0.4, 0, -0.16, 0, 0.42],
 ];
 // The seal's place in each act: [x, y, z, scale]
-export const SEAL = [[0.1, -0.62, 1.1, 1], [1.05, 0.04, 0.7, 0.8], [-0.55, 1.0, 1.4, 0.7], [3.1, -1.05, 1.1, 0.6]];
+export const SEAL = [[0.1, -0.62, 1.1, 1], [1.1, -0.02, 0.7, 1.3], [-0.55, 1.0, 1.4, 0.7], [3.1, -1.05, 1.1, 0.6]];
 
 /** The place between two acts. `pick` reads one item out of an act. */
 export const between = (list, act, pick = (x) => x) => {

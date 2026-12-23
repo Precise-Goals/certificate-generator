@@ -65,7 +65,7 @@ export function createScene(host) {
     const [x, y, z, scale] = between(SEAL, act);
     // In the second act the seal sweeps along the name like a loupe.
     const reading = Math.max(0, 1 - Math.abs(act - 1) * 2);
-    seal.position.set(x + Math.sin(time * 0.8) * 0.55 * reading, y + Math.sin(time) * 0.05, z);
+    seal.position.set(x + Math.sin(time * 0.8) * 0.12 * reading, y + Math.sin(time) * 0.05, z);
     seal.scale.setScalar(scale);
     seal.rotation.set(Math.sin(time * 0.5) * 0.22 * (1 - reading), Math.cos(time * 0.4) * 0.35 * (1 - reading), time * 0.1 + act * 0.8);
     if (idle) {

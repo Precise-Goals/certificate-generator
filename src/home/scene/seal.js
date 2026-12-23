@@ -20,7 +20,7 @@ export function createSeal() {
   );
   rim.position.z = -0.05;
   // Weaker and clearer than the rim, so it magnifies what lies behind instead of scattering it.
-  const clear = new THREE.MeshPhysicalMaterial({ transmission: 1, roughness: 0, thickness: 0.35, ior: 1.22, envMapIntensity: 1 });
+  const clear = new THREE.MeshPhysicalMaterial({ transmission: 1, roughness: 0, thickness: 0.6, ior: 1.3, envMapIntensity: 1 });
   const lens = new THREE.Mesh(new THREE.SphereGeometry(0.6, 64, 40), clear);
   lens.scale.z = 0.24;
   return new THREE.Group().add(rim, lens);
