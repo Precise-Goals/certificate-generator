@@ -1,0 +1,18 @@
+.matrix { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: center; padding: 18vh var(--gutter); }
+.matrix h2 { font-size: clamp(2rem, 3.4vw, 3.5rem); }
+.matrix-modes { margin-top: 40px; }
+.matrix-modes button {
+  display: grid; grid-template-columns: 9.5em 1fr; width: 100%; padding: 18px 0; text-align: left; color: var(--ink-soft);
+  border: 0; border-top: 1px solid var(--line); background: none;
+}
+.matrix-modes button span { font-weight: 600; }
+.matrix-modes button[aria-pressed="true"] { color: #fff; border-color: #fff; }
+.matrix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; container-type: inline-size; }
+.matrix-grid figure { position: relative; margin: 0; opacity: 0.16; transform: scale(0.94); transition: opacity 300ms var(--ease), transform 300ms var(--ease); transition-delay: calc(var(--order) * 40ms); }
+.matrix-grid figure.on { opacity: 1; transform: none; }
+.matrix-grid img { display: block; width: 100%; }
+.matrix-grid figcaption { position: absolute; inset: 51% 0 auto; translate: 0 -50%; text-align: center; font: 500 2.9cqw/1 var(--serif); }
+
+@media (max-width: 767.98px) {
+  .matrix { grid-template-columns: minmax(0, 1fr); }
+}
