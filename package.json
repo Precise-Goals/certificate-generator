@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "test": "node --test \"src/**/*.test.js\"",
+    "fonts": "node scripts/update-fonts.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
