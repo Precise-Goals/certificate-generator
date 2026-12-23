@@ -16,8 +16,8 @@ export default function Backdrop() {
       <svg width="0" height="0">
         <filter id="glass-body" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="flow" />
-          <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="soft" />
-          <feDisplacementMap in="soft" in2="flow" scale="110" xChannelSelector="R" yChannelSelector="G" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="soft" />
+          <feDisplacementMap in="soft" in2="flow" scale="60" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
     </div>
