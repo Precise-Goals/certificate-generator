@@ -1,0 +1,15 @@
+/* Ledger: ruled lines, 36px apart, shared by the numbers and the text */
+.ledger { display: flex; flex-direction: column; height: 100%; }
+.ledger-head { display: flex; align-items: center; justify-content: space-between; }
+.ledger-head label:first-child { font: 400 1.75rem/1.2 var(--serif); }
+.ledger-page { display: flex; flex: 1; min-height: 252px; margin: 10px 0 12px; }
+.gutter { position: relative; flex: none; width: 46px; overflow: hidden; }
+.gutter pre { margin: 0; padding-right: 12px; text-align: right; font: 400 0.75rem/36px "Schibsted Grotesk", sans-serif; color: #a7a1b3; }
+.gutter svg { position: absolute; left: -2px; width: 24px; height: 24px; }
+.gutter path { fill: none; stroke: #fff; stroke-width: 0.6; }
+textarea {
+  flex: 1; min-width: 0; padding: 0 0 0 12px; resize: none; line-height: 36px; border: 0; border-left: 1px solid rgb(168 130 255 / 0.5); border-radius: 0;
+  background: repeating-linear-gradient(transparent 0 35px, rgb(255 255 255 / 0.17) 35px 36px); scrollbar-width: thin;
+}
+textarea:focus-visible { outline: none; border-left: 2px solid #fff; padding-left: 11px; }
+textarea::placeholder { color: #a7a1b3; }
