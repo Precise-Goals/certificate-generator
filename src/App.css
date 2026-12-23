@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Dancing+Script:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap');
+
 /* Global Theme Variables */
 :root {
   --bg-app: #ffffff;
@@ -39,7 +41,8 @@ html,
   font-family: 'Inter', system-ui, sans-serif;
   color: var(--text-main);
   background: var(--bg-app);
-  overflow: hidden;
+  overflow-y: auto;
+  /* Allow scrolling */
   width: 100%;
 }
 
@@ -47,8 +50,11 @@ html,
 .app-shell {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* Enable global scrolling */
 }
 
 /* Header */
@@ -105,8 +111,12 @@ html,
 .main-layout {
   display: flex;
   flex: 1;
-  overflow: hidden;
   width: 100%;
+  height: 85vh;
+  /* Fixed height for the tool area to maintain internal scrolling */
+  min-height: 600px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 /* Expanded Sidebar (Activity Bar) - DARK THEME */
@@ -484,4 +494,271 @@ html,
     width: 100%;
     height: 300px;
   }
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #000000;
+  color: #ffffff;
+  overflow: hidden;
+  padding: 40px 20px;
+  /* Grid Pattern */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Abstract B&W Shapes */
+.abstract-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  background: #ffffff;
+}
+
+.shape-1 {
+  width: 400px;
+  height: 400px;
+  opacity: 0.08;
+  top: -100px;
+  left: -100px;
+  animation: float 12s infinite alternate ease-in-out;
+}
+
+.shape-2 {
+  width: 500px;
+  height: 500px;
+  opacity: 0.05;
+  bottom: -150px;
+  right: -150px;
+  animation: float 18s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes float {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(20px, 20px);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.hero-highlight {
+  /* Simple elegance: Italics and maybe a subtle underline if needed, but plain white is requested B&W */
+  font-style: italic;
+  font-weight: 400;
+  background: none;
+  -webkit-text-fill-color: #fff;
+  border-bottom: 1px solid #333;
+  /* subtle underline */
+  padding-bottom: 4px;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: #a1a1a1;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-hero {
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: #fff;
+  color: #000;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-hero:hover {
+  background: #000;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* --- Detailed Footer --- */
+.app-footer {
+  background: #0f0f0f;
+  /* Dark footer to match B&W vibe */
+  color: #ffffff;
+  padding: 80px 20px 40px;
+  border-top: 1px solid #222;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.footer-left h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 20px;
+  letter-spacing: -0.02em;
+}
+
+.footer-desc {
+  color: #888;
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.footer-right {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.footer-col h3 {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+.footer-col a,
+.footer-col p,
+.footer-col span {
+  display: block;
+  color: #bbb;
+  text-decoration: none;
+  margin-bottom: 12px;
+  font-size: 14px;
+  transition: color 0.2s;
+  line-height: 1.5;
+}
+
+.footer-col a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 60px auto 0;
+  padding-top: 30px;
+  border-top: 1px solid #222;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #444;
+  font-size: 13px;
+}
+
+.footer-bottom a {
+  color: #444;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-bottom a:hover {
+  color: #fff;
+}
+
+/* --- Textarea Elegant --- */
+.elegant-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text-main);
+  outline: none;
+  background: #fff;
+  transition: all 0.2s;
+  font-family: monospace;
+  resize: vertical;
+  margin-top: 8px;
+}
+
+.elegant-textarea:focus {
+  border-color: var(--text-main);
+  box-shadow: 0 0 0 1px var(--text-main);
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--border);
+}
+
+.or-divider::before {
+  margin-right: 12px;
+}
+
+.or-divider::after {
+  margin-left: 12px;
 }

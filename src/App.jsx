@@ -2,6 +2,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./App.css";
 import { BrowserRouter } from "react-router";
+import Hero from "./components/Hero";
+import Footer from "./components/Footer";
 
 // Clean, Minimal Icons (lucide-style)
 const Icons = {
@@ -57,6 +59,7 @@ function App() {
   const [, setTemplateSize] = useState({ width: 0, height: 0 });
 
   const [names, setNames] = useState([]);
+  const [manualNames, setManualNames] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // Typography State
@@ -74,13 +77,6 @@ function App() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    // load Google fonts
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href =
-      "https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@400;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap";
-    document.head.appendChild(link);
-
     // load JSZip from CDN
     if (!window.JSZip) {
       const s = document.createElement("script");
@@ -91,10 +87,28 @@ function App() {
     }
   }, []);
 
+
+
+  const [loadedImage, setLoadedImage] = useState(null);
+
+  // 1. Load Image when templateDataUrl changes
   useEffect(() => {
-    renderPreview();
+    if (!templateDataUrl) return;
+    const img = new Image();
+    img.src = templateDataUrl;
+    img.onload = () => {
+      setLoadedImage(img);
+      setTemplateSize({ width: img.width, height: img.height });
+      // Reset pos only on new image load if needed, or keep it.
+      // setPos({ x: 0.5, y: 0.5 }); 
+    };
+  }, [templateDataUrl]);
+
+  // 2. Draw Canvas when content changes
+  useEffect(() => {
+    drawCanvas();
   }, [
-    templateDataUrl,
+    loadedImage,
     names,
     currentIndex,
     fontFamily,
@@ -107,20 +121,23 @@ function App() {
     pos,
   ]);
 
-  function renderPreview() {
+  function drawCanvas() {
     const canvas = canvasRef.current;
-    if (!canvas || !templateDataUrl) return;
+    if (!canvas || !loadedImage) return;
     const ctx = canvas.getContext("2d");
-    const img = new Image();
-    img.src = templateDataUrl;
-    img.onload = () => {
-      canvas.width = img.width;
-      canvas.height = img.height;
+
+    // Standard Draw Function
+    const draw = () => {
+      canvas.width = loadedImage.width;
+      canvas.height = loadedImage.height;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0);
+      ctx.drawImage(loadedImage, 0, 0);
 
       if (names && names.length > 0) {
-        const text = names[currentIndex] || "";
+        // Safety check for index
+        const safeIndex = Math.min(currentIndex, names.length - 1);
+        const text = names[safeIndex] || "";
+
         ctx.fillStyle = color;
         ctx.textAlign = align;
         ctx.textBaseline = "middle";
@@ -132,13 +149,26 @@ function App() {
         }
 
         const fontStyle = isItalic ? "italic" : "normal";
-        ctx.font = `${fontStyle} ${fontWeight} ${fontSize}px "${fontFamily}"`;
+        const fontString = `${fontStyle} ${fontWeight} ${fontSize}px "${fontFamily}"`;
+        ctx.font = fontString;
 
         const x = pos.x * canvas.width;
         const y = pos.y * canvas.height;
         ctx.fillText(text, x, y);
       }
     };
+
+    // Draw immediately
+    draw();
+
+    // OPTIONAL: Wait for font load if you suspect font lag, 
+    // but usually unnecessary on every keystroke if font is already loaded.
+    // We can keep it simple.
+    const fontStyle = isItalic ? "italic" : "normal";
+    const fontString = `${fontStyle} ${fontWeight} ${fontSize}px "${fontFamily}"`;
+    document.fonts.load(fontString).then(() => {
+      draw();
+    }).catch(() => { });
   }
 
   function handleTemplateUpload(e) {
@@ -147,13 +177,9 @@ function App() {
     const reader = new FileReader();
     reader.onload = (ev) => {
       const data = ev.target.result;
-      const img = new Image();
-      img.onload = () => {
-        setTemplateSize({ width: img.width, height: img.height });
-        setPos({ x: 0.5, y: 0.5 });
-      };
-      img.src = data;
+      // Image loading/sizing is now handled in the useEffect
       setTemplateDataUrl(data);
+      setPos({ x: 0.5, y: 0.5 });
     };
     reader.readAsDataURL(f);
   }
@@ -172,11 +198,28 @@ function App() {
     if (!f) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
-      const namesList = parseCSV(String(ev.target.result));
+      // Just set the manual names logic, the effect will update 'names'
+      // actually, let's keep it simple.
+      const content = String(ev.target.result);
+      setManualNames(content);
+      // parse immediate not needed if we use effect, but let's be explicit
+      const namesList = parseCSV(content);
       setNames(namesList);
       setCurrentIndex(0);
     };
     reader.readAsText(f);
+  }
+
+  // Update names when manual input changes
+  function handleManualNamesChange(e) {
+    const val = e.target.value;
+    setManualNames(val);
+    const newNames = parseCSV(val);
+    setNames(newNames);
+    // Do NOT reset index on every keystroke, unless out of bounds
+    if (currentIndex >= newNames.length && newNames.length > 0) {
+      setCurrentIndex(0);
+    }
   }
 
   async function downloadCurrent() {
@@ -253,6 +296,18 @@ function App() {
               <input type="file" accept=".csv,text/csv" onChange={handleCSVUpload} />
               <span className="input-annotation">One name per line.</span>
             </div>
+
+            <div className="or-divider">OR</div>
+
+            <div className="input-group">
+              <label>Manual Input</label>
+              <textarea
+                className="elegant-textarea"
+                placeholder="Enter names here (one per line)..."
+                value={manualNames}
+                onChange={handleManualNamesChange}
+              />
+            </div>
             <div className="info-box">
               {names.length > 0 ? (
                 <>Loaded {names.length} names.</>
@@ -274,6 +329,7 @@ function App() {
                 <option value="Lato">Lato</option>
                 <option value="Open Sans">Open Sans</option>
                 <option value="Roboto">Roboto</option>
+                <option value="DM Sans">Google Sans</option>
                 <option value="Alex Brush">Alex Brush</option>
                 <option value="Dancing Script">Dancing Script</option>
                 <option value="Georgia">Georgia</option>
@@ -397,7 +453,9 @@ function App() {
           </div>
         </header>
 
-        <div className="main-layout">
+        <Hero />
+
+        <div className="main-layout" id="workspace">
           {/* EXPANDED SIDEBAR */}
           <nav className="activity-bar">
             {navItems.map(item => (
@@ -455,6 +513,7 @@ function App() {
             )}
           </main>
         </div>
+        <Footer />
       </div>
     </BrowserRouter>
   );
