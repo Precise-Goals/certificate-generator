@@ -9,3 +9,8 @@
 .backdrop::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: 0.2; }
 .engraving { position: absolute; inset: 0; width: 100%; height: 100%; }
 .engraving path { fill: none; stroke: #fff; stroke-opacity: 0.3; stroke-width: 0.8; }
+/* Calm the lines wherever text sits on the table instead of on glass */
+.engraving { opacity: 0.4; }
+@media (min-width: 1280px) {
+  .engraving { opacity: 1; mask: linear-gradient(90deg, #000 18%, rgb(0 0 0 / 0.3) 27% 73%, #000 82%); }
+}
