@@ -14,3 +14,4 @@
 .ink input { width: 52px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .ink input::-webkit-color-swatch-wrapper { padding: 0; }
 .ink input::-webkit-color-swatch { border: 1px solid var(--edge); border-radius: 999px; }
+.headline:focus-visible { outline-offset: 6px; border-radius: 6px; }
