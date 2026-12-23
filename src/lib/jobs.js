@@ -1,18 +1,16 @@
 import { safeFilename, uniqueNamer } from "./filenames.js";
 
-/**
- * Lists the images to make.
- * mode "name": one name on every template. "template": every name on one template. "batch": everything.
- */
-export function planJobs(mode, { templates, names, template, name }) {
-  if (mode === "name") {
-    const unique = uniqueNamer();
-    return templates.map((t) => ({ template: t, name, path: unique(safeFilename(`${name} - ${t.name}`)) }));
-  }
+/** Lists the images to make: every given name on every given template, with a path for each. */
+export function planJobs(templates, names) {
   const uniqueFolder = uniqueNamer();
-  return (mode === "batch" ? templates : [template]).flatMap((t) => {
-    const folder = mode === "batch" ? `${uniqueFolder(safeFilename(t.name))}/` : "";
+  if (names.length === 1 && templates.length > 1) {
+    return templates.map((template) => ({
+      template, name: names[0], path: uniqueFolder(safeFilename(`${names[0]} - ${template.name}`)),
+    }));
+  }
+  return templates.flatMap((template) => {
+    const folder = templates.length > 1 ? `${uniqueFolder(safeFilename(template.name))}/` : "";
     const unique = uniqueNamer();
-    return names.map((n) => ({ template: t, name: n, path: folder + unique(safeFilename(n)) }));
+    return names.map((name) => ({ template, name, path: folder + unique(safeFilename(name)) }));
   });
 }

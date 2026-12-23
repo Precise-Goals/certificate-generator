@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import Backdrop from "./components/Backdrop";
-import ExportPanel from "./components/ExportPanel";
-import LetteringPanel from "./components/LetteringPanel";
-import NamesPanel from "./components/NamesPanel";
+import ExportBar from "./components/ExportBar";
+import Filmstrip from "./components/Filmstrip";
+import Ledger from "./components/Ledger";
+import Lettering from "./components/Lettering";
 import Stage from "./components/Stage";
-import TemplatePanel from "./components/TemplatePanel";
 import { exportJobs } from "./lib/export";
 import { planJobs } from "./lib/jobs";
 import { namesFromCsv, namesFromLines } from "./lib/names";
@@ -16,7 +16,9 @@ export default function App() {
   const [activeId, setActiveId] = useState(null);
   const [namesText, setNamesText] = useState("");
   const [index, setIndex] = useState(0);
-  const [mode, setMode] = useState("template");
+  const [who, setWho] = useState("all");
+  const [where, setWhere] = useState("one");
+  const [preview, setPreview] = useState(null); // a font being tried on, not yet chosen
   const [format, setFormat] = useState("png");
   const [progress, setProgress] = useState(null);
   const [errors, setErrors] = useState({});
@@ -26,6 +28,8 @@ export default function App() {
   const names = namesFromLines(namesText);
   const current = Math.max(0, Math.min(index, names.length - 1));
   const template = templates.find((t) => t.id === activeId);
+  const chosenNames = who === "all" ? names : names.slice(current, current + 1);
+  const chosenTemplates = where === "all" ? templates : templates.filter((t) => t.id === activeId);
   const setError = (area, message) => setErrors((all) => ({ ...all, [area]: message }));
 
   // Open on a working example instead of a blank page.
@@ -116,19 +120,14 @@ export default function App() {
     }
   }
 
-  function exportMany() {
+  function exportChosen() {
     if (!template) return setError("export", "Add a template first, then download.");
     if (!names.length) {
       setError("names", "Add at least one name to make certificates.");
       namesRef.current.focus();
       return;
     }
-    runExport(planJobs(mode, { templates, names, template, name: names[current] }));
-  }
-
-  function exportOne() {
-    if (!names.length) return exportMany();
-    runExport(planJobs("template", { template, names: [names[current]] }));
+    runExport(planJobs(chosenTemplates, chosenNames));
   }
 
   return (
@@ -136,44 +135,36 @@ export default function App() {
       <a className="skip" href="#studio">Skip to the studio</a>
       <Backdrop />
       <header>
-        <h1>Cerit</h1>
-        <p>Put every name on your certificates.</p>
+        <h1><a href="/">Cerit</a></h1>
+        <a className="text-button" href="/#docs">Read the docs</a>
       </header>
       <main id="studio">
-        <div className="glass area-stage">
-          <Stage template={template} names={names} index={current} onIndex={setIndex}
-            onMove={changeStyle} onDownload={exportOne} />
+        <div className="table">
+          <Stage template={template && preview ? { ...template, style: { ...template.style, ...preview } } : template}
+            names={names} index={current} onIndex={setIndex} onMove={changeStyle} />
+          <Filmstrip templates={templates} activeId={activeId} error={errors.templates}
+            onSelect={setActiveId} onRemove={removeTemplate} onUpload={uploadTemplates}
+            onAddStarter={async ({ name, src, style }) => addTemplates([await createTemplate(name, src, style)])} />
         </div>
-        <div className="glass area-setup">
-          <div className="scroll">
-            <TemplatePanel templates={templates} activeId={activeId} error={errors.templates}
-              onSelect={setActiveId} onRemove={removeTemplate} onUpload={uploadTemplates}
-              onAddStarter={async ({ name, src, style }) => addTemplates([await createTemplate(name, src, style)])} />
-            <NamesPanel value={namesText} names={names} error={errors.names} inputRef={namesRef}
-              onChange={changeNames} onUpload={uploadNames} />
-          </div>
+        <div className="glass area-names">
+          <Ledger value={namesText} names={names} index={current} error={errors.names} inputRef={namesRef}
+            onChange={changeNames} onIndex={setIndex} onUpload={uploadNames} />
         </div>
         <div className="glass area-lettering">
-          <div className="scroll">
-            {template ? (
-              <LetteringPanel template={template} canCopy={templates.length > 1} onChange={changeStyle}
-                onCopyToAll={() => setTemplates((all) => all.map((t) => ({ ...t, sample: false, style: template.style })))} />
-            ) : (
-              <section><h2>Lettering</h2><p className="note">Add a template to style its lettering.</p></section>
-            )}
-          </div>
+          {template ? (
+            <Lettering template={template} canCopy={templates.length > 1} onChange={changeStyle} onPreview={setPreview}
+              onCopyToAll={() => setTemplates((all) => all.map((t) => ({ ...t, sample: false, style: template.style })))} />
+          ) : (
+            <p className="note">Add a template to style its lettering.</p>
+          )}
         </div>
         <div className="glass area-export">
-          <ExportPanel mode={mode} format={format} templates={templates} names={names} template={template}
-            name={names[current]} progress={progress} error={errors.export} onMode={setMode} onFormat={setFormat}
-            onExport={exportMany} onCancel={() => abortRef.current.abort()} />
+          <ExportBar who={who} where={where} format={format} templates={templates} names={names} template={template}
+            name={names[current]} total={chosenTemplates.length * chosenNames.length} progress={progress} error={errors.export}
+            onWho={setWho} onWhere={setWhere} onFormat={setFormat}
+            onExport={exportChosen} onCancel={() => abortRef.current.abort()} />
         </div>
       </main>
-      <footer>
-        <p>Made by Sarthak Tulsidas Patil</p>
-        <a href="mailto:sarthakpatil.ug@gmail.com">sarthakpatil.ug@gmail.com</a>
-        <a href="https://github.com/Precise-Goals" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </footer>
     </>
   );
 }
