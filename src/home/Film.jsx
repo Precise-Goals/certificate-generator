@@ -22,7 +22,7 @@ export default function Film({ flat }) {
         </div>
         <div className="caption">
           <h2>Take them all.</h2>
-          <p>Every name on every design, sorted into folders, in one download.</p>
+          <p>Every certificate in one download, with a folder for each design.</p>
           <a className="cta" href="/design">Open the studio</a>
         </div>
       </div>
