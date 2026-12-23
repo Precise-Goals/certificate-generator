@@ -10,7 +10,7 @@ export default function Choice({ label, value, options, onChange }) {
         <LuChevronDown aria-hidden="true" />
       </Select.Trigger>
       <Select.Portal>
-        <Select.Content className="menu" position="popper" sideOffset={6} collisionPadding={12}>
+        <Select.Content className="menu" position="popper" align="start" alignOffset={-18} sideOffset={6} collisionPadding={12}>
           <Select.Viewport>
             {options.map(([id, text]) => (
               <Select.Item key={id} value={String(id)} className="menu-item">
