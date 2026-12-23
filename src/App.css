@@ -10,6 +10,7 @@
 @import "./styles/backdrop.css";
 @import "./styles/crosshair.css";
 @import "./styles/glass.css";
+@import "./styles/reduced.css";
 
 /* Layout: phone first */
 .skip { position: absolute; left: 16px; top: -60px; z-index: 6; padding: 12px 16px; color: #0b0910; background: #fff; }

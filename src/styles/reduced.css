@@ -1,0 +1,10 @@
+/* Reduced transparency: text sits on a nearly solid panel, with the light painted in */
+@media (prefers-reduced-transparency: reduce) {
+  .glass::before {
+    background:
+      var(--grain-soft),
+      radial-gradient(120% 60% at 0 0, rgb(255 255 255 / 0.13), transparent 60%),
+      radial-gradient(110% 60% at 100% 100%, rgb(98 48 190 / 0.38), transparent 70%),
+      rgb(15 10 25 / 0.82);
+  }
+}
