@@ -12,6 +12,7 @@
 .caption p { max-width: 38ch; margin: 24px 0 32px; font-size: 1.125rem; color: #dcd8e3; }
 
 @media (max-width: 767.98px) {
+  .film-stage::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(7 6 10 / 0.9) 45%); }
   .caption { top: auto; bottom: 7svh; right: var(--gutter); width: auto; translate: none; }
   .caption h1 { width: auto; }
   .caption p { margin: 14px 0 20px; font-size: 1rem; }
