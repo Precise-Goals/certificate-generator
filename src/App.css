@@ -27,3 +27,10 @@ main { display: grid; gap: 16px; padding: 0 12px 12px; grid-template-columns: mi
   .export .primary { width: 100%; }
   .sentence { flex-basis: 100%; }
 }
+
+@media (min-width: 768px) {
+  main { grid-template-columns: 1fr 1fr; padding: 0 22px 22px; }
+  .table, .area-export { grid-column: 1 / -1; }
+  .canvas-area { min-height: 48vw; }
+  .area-export { padding: 12px 14px 12px 28px; border-radius: 40px; }
+}
